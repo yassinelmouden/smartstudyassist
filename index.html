@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Study AI - Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <aside class="sidebar">
+      <div class="logo">
+        <div class="logo-icon-wrapper">
+          <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+        <h2>Smart <span class="gradient-text">Study</span></h2>
+      </div>
+
+      <ul class="sidebar-menu" id="sidebarMenu">
+        <li class="active" data-section="workspace">
+          <i class="fa-solid fa-gauge"></i>
+          <span>Workspace</span>
+        </li>
+        <li data-section="pdf">
+          <i class="fa-solid fa-file-pdf"></i>
+          <span>Importer PDF</span>
+        </li>
+        <li data-section="editor">
+          <i class="fa-solid fa-pen-to-square"></i>
+          <span>Votre Cours</span>
+        </li>
+        <li data-section="quiz">
+          <i class="fa-solid fa-circle-question"></i>
+          <span>Quiz (10 Qs)</span>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <div class="user-pill">
+          <span class="status-dot"></span>
+          <span>IA Prête • PDF &amp; Texte</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="top-header">
+        <div class="hero-badge">
+          <i class="fa-solid fa-sparkles"></i>
+          <span>Assistant d'Étude Intelligent</span>
+        </div>
+        <h1>Smart Study AI Workspace</h1>
+        <p>Importez votre PDF ou collez votre cours pour générer des résumés, mots-clés, flashcards ou un quiz de 10 questions.</p>
+      </header>
+
+      <section class="stats">
+        <div class="stat-card">
+          <div class="stat-icon-wrap blue">
+            <i class="fa-solid fa-font"></i>
+          </div>
+          <div class="stat-info">
+            <h3 id="wordCount">0</h3>
+            <p>Mots analysés</p>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon-wrap purple">
+            <i class="fa-solid fa-file-lines"></i>
+          </div>
+          <div class="stat-info">
+            <h3 id="pdfPagesCount">0</h3>
+            <p>Pages PDF</p>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon-wrap cyan">
+            <i class="fa-solid fa-list-check"></i>
+          </div>
+          <div class="stat-info">
+            <h3>10</h3>
+            <p>Questions Quiz</p>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon-wrap indigo">
+            <i class="fa-solid fa-robot"></i>
+          </div>
+          <div class="stat-info">
+            <h3 id="activeModeLabel">Résumé</h3>
+            <p>Mode actif</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="workspace-grid" id="workspaceGrid">
+        <section class="upload-section" id="uploadSection">
+          <h2><i class="fa-solid fa-cloud-arrow-up"></i> Importer un PDF</h2>
+          <label class="upload-box" id="uploadBox" for="pdfInput">
+            <input type="file" id="pdfInput" accept=".pdf,application/pdf" hidden />
+            <div class="upload-icon-pulse">
+              <i class="fa-solid fa-file-pdf"></i>
+            </div>
+            <span id="pdfStatusText"><strong>Cliquez ou glissez</strong> votre fichier PDF ici</span>
+            <span class="upload-hint" id="pdfFileDetails">Extraction automatique du texte du cours</span>
+          </label>
+        </section>
+
+        <section class="editor-section" id="editorSection">
+          <h2><i class="fa-solid fa-book-open"></i> Votre cours</h2>
+          <textarea
+            id="courseInput"
+            placeholder="Collez ici le texte de votre cours..."
+          ></textarea>
+        </section>
+      </div>
+
+      <section class="buttons-section" id="buttonsSection">
+        <button type="button" class="ai-btn" data-mode="summary">
+          <i class="fa-solid fa-align-left"></i>
+          <span>Résumer</span>
+        </button>
+        <button type="button" class="ai-btn" data-mode="keywords">
+          <i class="fa-solid fa-key"></i>
+          <span>Mots-clés</span>
+        </button>
+        <button type="button" class="ai-btn" data-mode="quiz">
+          <i class="fa-solid fa-clipboard-question"></i>
+          <span>Quiz (10 questions)</span>
+        </button>
+        <button type="button" class="ai-btn" data-mode="flashcards">
+          <i class="fa-solid fa-layer-group"></i>
+          <span>Flashcards</span>
+        </button>
+      </section>
+
+      <section class="result-section ai-card" id="resultCard">
+        <div class="ai-card-header">
+          <div class="ai-title">
+            <div class="ai-badge-icon">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+            </div>
+            <div>
+              <h2>Espace d'Analyse IA</h2>
+              <span class="ai-subtitle" id="resultSubtitle">Résultats générés à partir de votre contenu</span>
+            </div>
+          </div>
+
+          <div class="ai-actions">
+            <button type="button" class="action-btn primary-action" id="copyBtn">
+              <i class="fa-regular fa-copy"></i>
+              <span>Copier</span>
+            </button>
+            <button type="button" class="action-btn" id="clearAllBtn">
+              <i class="fa-solid fa-trash-can"></i>
+              <span>Effacer</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="ai-tabs" id="resultTabs">
+          <button type="button" class="ai-tab active" data-mode="summary">
+            <i class="fa-solid fa-align-left"></i>
+            <span>Résumé</span>
+          </button>
+          <button type="button" class="ai-tab" data-mode="keywords">
+            <i class="fa-solid fa-key"></i>
+            <span>Mots-clés</span>
+          </button>
+          <button type="button" class="ai-tab" data-mode="quiz">
+            <i class="fa-solid fa-clipboard-question"></i>
+            <span>Quiz</span>
+          </button>
+          <button type="button" class="ai-tab" data-mode="flashcards">
+            <i class="fa-solid fa-layer-group"></i>
+            <span>Flashcards</span>
+          </button>
+        </div>
+
+        <div class="ai-card-body">
+          <div id="result" class="result-animate">
+            <div class="empty-state">
+              <div class="empty-icon">
+                <i class="fa-solid fa-book"></i>
+              </div>
+              <h3>Prêt pour l'analyse</h3>
+              <p>Importez un PDF ou écrivez votre cours ci-dessus, puis cliquez sur un bouton pour commencer.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
